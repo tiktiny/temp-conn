@@ -263,10 +263,10 @@ label.fl{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--m
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../tiktin-tools/pdf.js"></script>
 <script src="estimate.js"></script>
 <script>
-const VER='6', VDATE='16.12.2026', LOGO=document.querySelector('header img').src;
+const VER='7', VDATE='16.12.2026', LOGO=document.querySelector('header img').src;
 const APPS_BASE='https://tiktiny.github.io/', IEC_URL=APPS_BASE+'iec-orders/';
 const $=id=>document.getElementById(id);
 $('ver').textContent='גרסה '+VER+' · עודכן '+VDATE;
@@ -616,13 +616,12 @@ async function exportWord(){
  dl(new Blob([mht],{type:'application/msword'}),fname('doc'));toast('קובץ Word הורד');
 }
 async function exportPDF(){
- if(!window.html2pdf){toast('ייצוא PDF דורש חיבור לאינטרנט');return}
- toast('מכין PDF…');const p=await svgToPng();const app=$('app'),z=app.style.zoom;app.style.zoom=1;
+ if(!window.tkPdf){toast('ייצוא PDF דורש חיבור לאינטרנט');return}
+ toast('מכין PDF…');const p=await svgToPng();
  const node=$('doc').cloneNode(true);node.style.boxShadow='none';node.style.border='none';node.style.maxWidth='1000px';
  const sw=node.querySelector('#schw');if(p&&sw)sw.innerHTML=`<img src="${p.url}" style="width:100%;max-width:${p.w}px">`;
- const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-12000px;top:0;width:1000px;background:#fff';hold.appendChild(node);document.body.appendChild(hold);
- try{await html2pdf().set({margin:[8,8,8,8],filename:fname('pdf'),image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,useCORS:true,windowWidth:1000},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.big','.schw']}}).from(node).save();toast('קובץ PDF הורד')}
- finally{hold.remove();app.style.zoom=z}
+ try{await tkPdf(node,{width:1000,margin:8,filename:fname('pdf')});toast('קובץ PDF הורד')}
+ catch(e){toast('ייצוא PDF נכשל')}
 }
 
 // ---------- זום ----------
