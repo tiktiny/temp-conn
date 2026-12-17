@@ -172,7 +172,7 @@ label.fl{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--m
   <button type="button" class="btn" onclick="$('openf').click()" title="פתיחת קובץ שנשמר קודם">📂 פתיחה</button>
   <input type="file" id="openf" accept=".json" hidden>
   <button type="button" class="btn warn" id="resetBtn" onclick="resetForm()" title="ניקוי כל השדות לטופס ריק">↺ איפוס טופס</button>
-  <button type="button" class="btn" onclick="loadExample()" title="מילוי הטופס בדוגמה של פרויקט מגדל מגורים">דוגמה</button>
+  <button type="button" class="btn" onclick="loadExample()" title="מילוי הטופס בדוגמה של פרויקט מגדל מגורים">📋 מילוי דוגמה</button>
   <button type="button" class="btn" onclick="exportExcel()" title="הורדת החישוב כקובץ Excel">📊 Excel</button>
   <button type="button" class="btn" onclick="exportWord()" title="הורדת החישוב כקובץ Word">📝 Word</button>
   <button type="button" class="btn" onclick="exportPDF()" title="הורדת החישוב כקובץ PDF">📄 PDF</button>
@@ -266,7 +266,7 @@ label.fl{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--m
 <script src="../tiktin-tools/pdf.js"></script>
 <script src="estimate.js"></script>
 <script>
-const VER='7', VDATE='16.12.2026', LOGO=document.querySelector('header img').src;
+const VER='8', VDATE='17.12.2026', LOGO=document.querySelector('header img').src;
 const APPS_BASE='https://tiktiny.github.io/', IEC_URL=APPS_BASE+'iec-orders/';
 const $=id=>document.getElementById(id);
 $('ver').textContent='גרסה '+VER+' · עודכן '+VDATE;
